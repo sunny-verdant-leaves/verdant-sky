@@ -1,0 +1,18 @@
+{
+  "parent": "verdant_sky:hidden/root",
+  "requirements": [
+    [
+      "impossible"
+    ]
+  ],
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "function": "verdant_sky:get/lexicon"
+  },
+  "#comment": "In fact, this advancement will trigger by java code instead of criteria",
+  "sends_telemetry_event": false
+}

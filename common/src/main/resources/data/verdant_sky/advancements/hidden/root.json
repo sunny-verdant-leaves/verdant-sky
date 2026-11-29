@@ -9,8 +9,5 @@
       "trigger": "minecraft:location"
     }
   },
-  "rewards": {
-    "function": "verdant_sky:get/lexicon"
-  },
   "sends_telemetry_event": false
 }
