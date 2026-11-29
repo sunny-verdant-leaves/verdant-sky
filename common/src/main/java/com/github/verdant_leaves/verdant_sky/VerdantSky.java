@@ -6,6 +6,7 @@ import dev.architectury.platform.Platform;
 import com.github.verdant_leaves.verdant_sky.integration.botania.BotaniaIntegration;
 import com.github.verdant_leaves.verdant_sky.loot.PlantLootModifier;
 import com.github.verdant_leaves.verdant_sky.registry.ModBlocks;
+import com.github.verdant_leaves.verdant_sky.registry.ModCommands;
 import com.github.verdant_leaves.verdant_sky.registry.ModBlockEntities;
 import com.github.verdant_leaves.verdant_sky.registry.ModCreativeTabs;
 import com.github.verdant_leaves.verdant_sky.registry.ModItems;
@@ -26,6 +27,7 @@ public final class VerdantSky {
         ModItems.register();
         ModRecipeTypes.register();
         ModCreativeTabs.register();
+        ModCommands.register();
 
         PlantLootModifier.register();
         StartIslandSpawner.register();

@@ -89,6 +89,10 @@
   "block.verdant_sky.snow_brick_stairs": "雪砖楼梯",
   "block.verdant_sky.snow_brick_wall": "雪砖墙",
 
+  "commands.getlexicon.no_lexicon": "找不到 botania:lexicon！请检查物品 ID 或物品是否正确注册。",
+  "commands.getlexicon.already_has": "%s 已经拥有一本植物魔法辞典了！",
+  "commands.getlexicon.already_has_multiple": "有 %s 名玩家已拥有植物魔法辞典，已跳过。",
+
   "emi.category.verdant_sky.decay": "腐化",
   
   "item.verdant_sky.seed_snowball": "草籽雪团",

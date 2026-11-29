@@ -2,16 +2,47 @@ English | [中文](../zh/changelog.md)
 
 # Verdant Sky — Changelog
 
+# v2.1.5 - 2026-11-29
+
+## What's Changed
+
+_for player:_
+
+- Add: **Corrupt Belladonna**, a new miscellaneous flower — the reverse of Botania's Pure Daisy. It slowly decays the blocks around it according to Decay recipes.
+- Add: **Seed Snowball**, **Snow-Tossed Sprouts** and **Snow-Packed Shoots** — 3 new snow foods.
+- Add: **Lexica Botania** now has a mod introduction page, and the page of Decay Agapanthus has been updated.
+- Add: Wooden block variants now can also trigger **Botania advancements**. (#22)
+- Add: Players now get a Lexicon Botania on start in **Void** and **Floating Island** worlds.
+- Add: A command `/getlexicon [<targets>]` to give player(s) Lexicon Botania if they don't already have one.
+- Adjust: **Recipe** of Decay Agapanthus now requires Redstone Root and fewer Mystical Petals.
+- Adjust: **Reduced** the mana production speed of the Drinking Snow Lotus.
+- Adjust: The fuel of Drinking Snow Lotus is now data-driven. Snow foods are grouped into four tiers via item tags, the work time of each tier is configurable.
+- Fix: Wooden block variants filled with Lava do not emit light. (#18)
+- Fix: The **Wooden Cauldron** can be mined faster with a Pickaxe. (#21)
+
+⚠️ **Note:** the config options of the Drinking Snow Lotus were renamed in this version, so the corresponding entries in existing config files will be reset to their defaults.
+
+_for developer:_
+
+- Adjust: Renamed config keys `drinkingSnowLotusSnowballWorkTicks` / `...SnowLayerWorkTicks` / `...SnowBlockWorkTicks` → `drinkingSnowLotusTinyTicks` / `...SmallTicks` / `...MediumTicks` / `...LargeTicks` .
+- Adjust: Replaced the single `verdant_sky:drinking_snow_lotus_fuel` item tag with the `verdant_sky:snow_food/*` tier tags (including a combined `snow_food` tag).
+- Adjust: Lowered the required Architectury API version to 9.1.10+.
+- Add: Changelog file ( `docs/en/changelog.md`, `docs/zh/changelog.md` ).
+- Add: Simplified Chinese documentation ( `docs/zh/README.md` ).
+
+**Details**: [v2.1.4...v2.1.5](https://github.com/sunny-verdant-leaves/verdant-sky/compare/v2.1.4...v2.1.5)
+
 # v2.1.4 - 2026-11-05
 
 ## What's Changed
 
 _for player:_
+
 - Add: Generating Flower **Drinking Snow Lotus** and its floating variant, **Floating Drinking Snow Lotus**. They consume Snow, Snow Blocks, and Snowballs to produce Mana.
 - Add: Potted Decay Agapanthus and Potted Drinking Snow Lotus.
 - Add: Built-in resource pack that makes the modded Snow Bricks look like their newer vanilla counterparts.
-- Adjust: Modded Snow Bricks now use a Shovel instead of a Pickaxe as the correct harvesting tool, to match their newer vanilla counterparts. 
-- Adjust: Modded Snow Bricks can no longer be crafted from Snow Blocks using a Stonecutter, to match the vanilla recipe in newer versions. 
+- Adjust: Modded Snow Bricks now use a Shovel instead of a Pickaxe as the correct harvesting tool, to match their newer vanilla counterparts.
+- Adjust: Modded Snow Bricks can no longer be crafted from Snow Blocks using a Stonecutter, to match the vanilla recipe in newer versions.
 - Adjust: Start Island now provides a fallback stone platform if generation fails, preventing players from falling into the void at the start.
 - Remove: Features placed on the Start Island in specific environments. They are non-essential and were never functioning from the beginning.
 - Fix: Typo in the Forest Start Island ID causing generation failure in the Void world preset.
@@ -24,6 +55,7 @@ _for player:_
 - Fix: Floating Special Flower items failing to render on Fabric.
 
 _for developer:_
+
 - Add: `PlatformBlocks` class to register `SpecialFlower` via cross-platform factory methods.
 - Add: `utils/flower_gen.py` for bulk generating `SpecialFlower` assets and data.
 
@@ -34,10 +66,12 @@ _for developer:_
 ## What's Changed
 
 _for player:_
+
 - Add: **Snow Bricks** family, including base block, slab, stairs, and wall variants.
 - Fix: Livingwood Mana Pool could not interact with certain mana-system blocks on Fabric.
 
 _for developer:_
+
 - Add: `utils/decorative_block_gen.py` for batch-generating resource and data files for decorative block variants.
 - Adjust: Downgraded the following dependencies:
   - Architectury API: 9.2.14  → 9.1.10
@@ -48,15 +82,17 @@ _for developer:_
 
 # v2.1.2 - 2026-10-19
 
-## What's Changed 
+## What's Changed
 
 ⚠️ **Breaking change**: The legacy `apothecary_wooden` block has been removed and its block ID deleted. It is superseded by the new wooden Petal Apothecary variants, but existing `apothecary_wooden` blocks are not automatically migrated. Placed `apothecary_wooden` blocks will be lost when a world is upgraded to v2.1.2.
 
 _for player:_
+
 - Add: More wooden variants of the Petal Apothecary.
 - Remove: Legacy generic `apothecary_wooden` block, superseded by the new wooden variants.
 
 _for developer:_
+
 - Add: `utils/apothecary_gen.py` for batch-generating resource and data files for Petal Apothecary variants.
 - Remove: `utils/spawn_estimator.py`, which was used to estimate the player's spawn biome, superseded by `utils/biome_distribution.py`.
 
@@ -64,16 +100,18 @@ _for developer:_
 
 # v2.1.1 - 2026-10-14
 
-## What's Changed 
+## What's Changed
 
 _for player:_
+
 - Add: Cauldron tweak configuration. Allows bowls to scoop water from both Wooden Cauldrons and vanilla cauldrons.
 - Adjust: Patchouli page for Decay Agapanthus.
 - Fix: Wooden Cauldrons could not be filled with fluids by Pointed Dripstone.
 - Fix: Fluid-filled Wooden Cauldrons not mapping to items correctly.
 
 _for developer:_
-- Refactored Wooden Cauldron: 
+
+- Refactored Wooden Cauldron:
   - CauldronBlock (original) → WaterCauldronBlock (now)
   - EmptyCauldronBlock (original) → CauldronBlock (now)
   - WoodenVariantRegistry (removed)
@@ -91,7 +129,7 @@ _for developer:_
 - Add: **Patchouli** page for Decay Agapanthus.
 - Add: Decay recipes that decay Pure Daisy outputs into Pure Daisy inputs or other blocks.
 - Add: Nether's Delight integration recipes.
-- Adjust: Behavior of Decay Agapanthus: 
+- Adjust: Behavior of Decay Agapanthus:
   - The Decay Agapanthus now only applies the Wither effect to nearby mobs when it successfully decays a block. This means it is no longer a cheap, superior alternative to the Wither Rose.
   - The Decay Agapanthus now only applies the Wither effect when the configured Wither duration is a positive value.
 - Adjust: Reduced the duration of the Wither effect applied by the Decay Agapanthus.
@@ -106,6 +144,7 @@ _for developer:_
 ## What's Changed
 
 _compared with v2.0.10:_
+
 - Fix: Incorrect loot table of vine and tall seagrass.
 - Fix: **Floating Island** world type incorrectly generating oceans.
 
@@ -116,6 +155,7 @@ _compared with v2.0.10:_
 v2.0.11 is the first release of verdant sky on GitHub. Please note that earlier versions are already available. Here is an overview for those who haven't heard of it before.
 
 _Total content since v1.0.0:_
+
 - Add: Two types of world preset.
 - Add: Wooden Cauldron.
 - Add: Wooden Petal Apothecary.
@@ -140,7 +180,7 @@ _Total content since v1.0.0:_
 
 - Add: Vine support for the plant drop modification.
 - Add: **Nether Start Island**.
-- Add: Features placed on the Start Island in specific biomes. 
+- Add: Features placed on the Start Island in specific biomes.
 - Adjust: Rewrote the biomes of the world preset. World generation is now more evenly distributed.
 
 **Details**: [v2.0.8...v2.0.9](https://github.com/sunny-verdant-leaves/verdant-sky/compare/v2.0.8...v2.0.9)
@@ -150,10 +190,12 @@ _Total content since v1.0.0:_
 ## What's Changed
 
 _for player:_
+
 - Add: Nether void noise setting. The Nether now also generates as a void in the Void world type.
 - Adjust: Biome settings.
 
 _for developer:_
+
 - Add: `utils/biome_distribution.py` for estimating biome distribution across the whole world, not limited to the spawn area.
 
 **Details**: [v2.0.7...v2.0.8](https://github.com/sunny-verdant-leaves/verdant-sky/compare/v2.0.7...v2.0.8)
@@ -171,10 +213,12 @@ _for developer:_
 ## What's Changed
 
 _for player:_
+
 - Add: World preset **Floating Islands** and **Void**. The structure Start Island can now be officially seen generating in-game.
 - Add: Variants of the Start Island.
 
 _for developer:_
+
 - Add: `utils/spawn_estimator.py` for estimating the player's spawn biome.
 
 **Details**: [v2.0.5...v2.0.6](https://github.com/sunny-verdant-leaves/verdant-sky/compare/v2.0.5...v2.0.6)
@@ -205,11 +249,13 @@ _for developer:_
 _compared with v2.0.1 (v2.0.2 was skipped):_
 
 _for player:_
+
 - Adjust: The **Decay Agapanthus** now applies the Wither effect to nearby mobs regardless of its Mana, and only consumes Mana when it actually converts blocks.
 - Adjust: Increased the default Wither effect duration of the Decay Agapanthus.
 - Adjust: Reverted the Decay Agapanthus texture.
 
 _for developer:_
+
 - Adjust: Cleaned up redundant code and imports.
 - Adjust: The floating flower no longer redundantly implements `EntityBlock`.
 
@@ -220,9 +266,11 @@ _for developer:_
 ## What's Changed
 
 _for player:_
+
 - Adjust: Updated the Decay Agapanthus texture to High Definition.
 
 _for developer:_
+
 - Adjust: Moved `BotaniaIntegration` from the `block` package to the `integration` package.
 - Remove: Debug console output left in the Decay Agapanthus conversion logic.
 
@@ -263,10 +311,12 @@ _for developer:_
 ## What's Changed
 
 _for player:_
+
 - Add: **Decay Flower**, the first functional flower of the mod. It periodically converts nearby blocks according to data-driven Decay recipes (e.g. Dirt → Coarse Dirt, Stone → Cobblestone).
 - Add: The `verdant_sky:decay` recipe type with JSON-defined block or tag inputs and block state outputs.
 
 _for developer:_
+
 - Adjust: Pinned the Architectury Loom version to 1.17.491.
 
 **Details**: [v1.0.0...v1.1.0](https://github.com/sunny-verdant-leaves/verdant-sky/compare/v1.0.0...v1.1.0)

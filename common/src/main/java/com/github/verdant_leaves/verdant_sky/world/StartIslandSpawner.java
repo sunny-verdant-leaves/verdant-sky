@@ -1,7 +1,7 @@
 package com.github.verdant_leaves.verdant_sky.world;
 
 import dev.architectury.event.events.common.LifecycleEvent;
-
+import dev.architectury.event.events.common.PlayerEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -9,6 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -33,6 +34,7 @@ public class StartIslandSpawner {
 
     public static void register() {
         LifecycleEvent.SERVER_STARTED.register(StartIslandSpawner::onServerStarted);
+        PlayerEvent.PLAYER_JOIN.register(StartIslandSpawner::onPlayerJoin);
     }
 
     private static void onServerStarted(MinecraftServer server) {
@@ -47,6 +49,29 @@ public class StartIslandSpawner {
         ServerLevel nether = server.getLevel(Level.NETHER);
         if (nether != null) {
             spawnStartIslandNether(server, nether, overworldTarget);
+        }
+    }
+
+    private static void onPlayerJoin(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        
+        if (level.dimension() == Level.OVERWORLD) {
+            var generator = level.getChunkSource().getGenerator();
+            if (generator instanceof NoiseBasedChunkGenerator noiseGen) {
+                var key = noiseGen.generatorSettings().unwrapKey();
+                
+                if (key.isPresent()) {
+                    ResourceLocation loc = key.get().location();
+                    if (loc.equals(VOID_NOISE_SETTINGS) || loc.equals(new ResourceLocation("minecraft", "overworld"))) {
+                        var advancement = player.server.getAdvancements().getAdvancement(
+                            new ResourceLocation("verdant_sky", "hidden/lexicon_get")
+                        );
+                        if (advancement != null) {
+                            player.getAdvancements().award(advancement, "impossible");
+                        }
+                    }
+                }
+            }
         }
     }
 
