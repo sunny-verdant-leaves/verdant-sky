@@ -88,6 +88,10 @@
   "block.verdant_sky.snow_brick_slab": "Snow Brick Slab",
   "block.verdant_sky.snow_brick_stairs": "Snow Brick Stairs",
   "block.verdant_sky.snow_brick_wall": "Snow Brick Wall",
+  
+  "commands.getlexicon.no_lexicon": "Cannot find botania:lexicon! Please check the item ID or whether the item is correctly registered.",
+  "commands.getlexicon.already_has": "%s already has a Lexicon!",
+  "commands.getlexicon.already_has_multiple": "%s players already had a Lexicon and were skipped.",
 
   "emi.category.verdant_sky.decay": "Decay",
   
